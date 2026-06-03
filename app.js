@@ -15,27 +15,27 @@ const departments = [
 
 let students = [
   { id: 1001, name: "Aisha Khan", department: "Computer Science", gpa: 3.82, email: "aisha.khan@northbridge.edu" },
-  { id: 1002, name: "Daniel Brooks", department: "Business", gpa: 3.41, email: "daniel.brooks@northbridge.edu" },
+  { id: 1002, name: "Danial Ali", department: "Business", gpa: 3.41, email: "daniel.brooks@northbridge.edu" },
   { id: 1003, name: "Maya Chen", department: "Engineering", gpa: 3.74, email: "maya.chen@northbridge.edu" },
   { id: 1004, name: "Omar Siddiqui", department: "Psychology", gpa: 3.29, email: "omar.siddiqui@northbridge.edu" },
-  { id: 1005, name: "Sofia Alvarez", department: "Biology", gpa: 3.91, email: "sofia.alvarez@northbridge.edu" },
+  { id: 1005, name: "Sofia Vergara", department: "Biology", gpa: 3.91, email: "sofia.alvarez@northbridge.edu" },
   { id: 1006, name: "Noah Patel", department: "Mathematics", gpa: 3.55, email: "noah.patel@northbridge.edu" },
   { id: 1007, name: "Zara Ahmed", department: "Computer Science", gpa: 3.67, email: "zara.ahmed@northbridge.edu" },
   { id: 1008, name: "Liam Johnson", department: "Engineering", gpa: 3.12, email: "liam.johnson@northbridge.edu" },
   { id: 1009, name: "Fatima Noor", department: "Business", gpa: 3.88, email: "fatima.noor@northbridge.edu" },
   { id: 1010, name: "Ethan Miller", department: "Biology", gpa: 2.94, email: "ethan.miller@northbridge.edu" },
   { id: 1011, name: "Hina Qureshi", department: "Psychology", gpa: 3.47, email: "hina.qureshi@northbridge.edu" },
-  { id: 1012, name: "Grace Wilson", department: "Mathematics", gpa: 3.79, email: "grace.wilson@northbridge.edu" },
+  { id: 1012, name: "Amna Farukh", department: "Mathematics", gpa: 3.79, email: "grace.wilson@northbridge.edu" },
   { id: 1013, name: "Ibrahim Malik", department: "Computer Science", gpa: 3.35, email: "ibrahim.malik@northbridge.edu" },
-  { id: 1014, name: "Emma Carter", department: "Engineering", gpa: 3.96, email: "emma.carter@northbridge.edu" },
+  { id: 1014, name: "Emma Chamberlain", department: "Engineering", gpa: 3.96, email: "emma.carter@northbridge.edu" },
   { id: 1015, name: "Yusuf Ali", department: "Business", gpa: 2.81, email: "yusuf.ali@northbridge.edu" },
   { id: 1016, name: "Nora Evans", department: "Biology", gpa: 3.63, email: "nora.evans@northbridge.edu" },
-  { id: 1017, name: "Leila Hassan", department: "Psychology", gpa: 3.7, email: "leila.hassan@northbridge.edu" },
+  { id: 1017, name: "Alia Hassan", department: "Psychology", gpa: 3.7, email: "leila.hassan@northbridge.edu" },
   { id: 1018, name: "Marcus Reed", department: "Mathematics", gpa: 3.22, email: "marcus.reed@northbridge.edu" },
   { id: 1019, name: "Priya Raman", department: "Computer Science", gpa: 3.99, email: "priya.raman@northbridge.edu" },
   { id: 1020, name: "Jack Thompson", department: "Engineering", gpa: 3.05, email: "jack.thompson@northbridge.edu" },
   { id: 1021, name: "Sara Mahmood", department: "Business", gpa: 3.58, email: "sara.mahmood@northbridge.edu" },
-  { id: 1022, name: "Caleb Wright", department: "Biology", gpa: 3.18, email: "caleb.wright@northbridge.edu" },
+  { id: 1022, name: "Jacob doe", department: "Biology", gpa: 3.18, email: "caleb.wright@northbridge.edu" },
 ];
 
 let activities = [
