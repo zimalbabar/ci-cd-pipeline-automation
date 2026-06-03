@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Northbridge University | Student Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <main id="loginView" class="login-page">
+      <section class="login-panel" aria-labelledby="loginTitle">
+        <div class="brand-mark" aria-hidden="true">NU</div>
+        <p class="eyebrow">Northbridge University</p>
+        <h1 id="loginTitle">Student Management Portal</h1>
+        <p class="login-copy">
+          Secure access for academic staff to manage student records, departments,
+          performance summaries, and administrative activity.
+        </p>
+
+        <form id="loginForm" class="login-form" novalidate>
+          <label for="username">Username</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            placeholder="admin"
+            required
+          />
+
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="password123"
+            required
+          />
+
+          <p id="loginError" class="form-error" role="alert"></p>
+          <button type="submit" class="primary-button">Login</button>
+        </form>
+      </section>
+    </main>
+
+    <div id="appView" class="app-shell hidden">
+      <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+        <div class="sidebar-brand">
+          <span class="brand-mark small">NU</span>
+          <div>
+            <strong>Northbridge</strong>
+            <span>Registrar Office</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-link active" data-page="dashboard">Dashboard</button>
+          <button class="nav-link" data-page="students">Student List</button>
+          <button class="nav-link" data-page="add">Add Student</button>
+          <button class="nav-link" data-page="statistics">Statistics</button>
+        </nav>
+
+        <button id="logoutButton" class="ghost-button">Logout</button>
+      </aside>
+
+      <div class="content-shell">
+        <header class="topbar">
+          <button id="menuButton" class="icon-button" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div>
+            <p class="eyebrow">Academic Year 2026</p>
+            <h2 id="pageTitle">Dashboard</h2>
+          </div>
+          <div class="profile-chip" aria-label="Signed in user">
+            <span>A</span>
+            <div>
+              <strong>Admin</strong>
+              <small>Registrar</small>
+            </div>
+          </div>
+        </header>
+
+        <section id="dashboardPage" class="page active-page">
+          <div class="metrics-grid">
+            <article class="metric-card">
+              <span>Total Students</span>
+              <strong id="totalStudents">0</strong>
+              <p>Active academic records</p>
+            </article>
+            <article class="metric-card">
+              <span>Average GPA</span>
+              <strong id="averageGpa">0.00</strong>
+              <p>Across all departments</p>
+            </article>
+            <article class="metric-card">
+              <span>Departments</span>
+              <strong id="departmentCount">0</strong>
+              <p>Represented in current data</p>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Activity Feed</p>
+                  <h3>Recent Activities</h3>
+                </div>
+              </div>
+              <ul id="activityList" class="activity-list"></ul>
+            </article>
+
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Snapshot</p>
+                  <h3>Department Overview</h3>
+                </div>
+              </div>
+              <div id="departmentSnapshot" class="snapshot-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="studentsPage" class="page">
+          <div class="panel">
+            <div class="table-toolbar">
+              <div>
+                <p class="eyebrow">Records</p>
+                <h3>Student List</h3>
+              </div>
+              <div class="toolbar-controls">
+                <input id="studentSearch" type="search" placeholder="Search students" />
+                <select id="departmentFilter" aria-label="Filter by department">
+                  <option value="all">All departments</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>
+                      <button class="sort-button" data-sort="name">Name</button>
+                    </th>
+                    <th>
+                      <button class="sort-button" data-sort="department">Department</button>
+                    </th>
+                    <th>
+                      <button class="sort-button" data-sort="gpa">GPA</button>
+                    </th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="studentTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="addPage" class="page">
+          <div class="form-layout">
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">New Record</p>
+                  <h3>Add Student</h3>
+                </div>
+              </div>
+              <form id="addStudentForm" class="student-form" novalidate>
+                <div class="form-grid">
+                  <div class="field-group">
+                    <label for="addName">Name</label>
+                    <input id="addName" name="name" type="text" required />
+                    <small class="field-error"></small>
+                  </div>
+                  <div class="field-group">
+                    <label for="addEmail">Email</label>
+                    <input id="addEmail" name="email" type="email" required />
+                    <small class="field-error"></small>
+                  </div>
+                  <div class="field-group">
+                    <label for="addDepartment">Department</label>
+                    <select id="addDepartment" name="department" required></select>
+                    <small class="field-error"></small>
+                  </div>
+                  <div class="field-group">
+                    <label for="addGpa">GPA</label>
+                    <input id="addGpa" name="gpa" type="number" min="0" max="4" step="0.01" required />
+                    <small class="field-error"></small>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="reset" class="secondary-button">Clear</button>
+                  <button type="submit" class="primary-button">Add Student</button>
+                </div>
+              </form>
+            </article>
+          </div>
+        </section>
+
+        <section id="editPage" class="page">
+          <div class="form-layout">
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Update Record</p>
+                  <h3>Edit Student</h3>
+                </div>
+              </div>
+              <form id="editStudentForm" class="student-form" novalidate>
+                <input id="editId" name="id" type="hidden" />
+                <div class="form-grid">
+                  <div class="field-group">
+                    <label for="editName">Name</label>
+                    <input id="editName" name="name" type="text" required />
+                    <small class="field-error"></small>
+                  </div>
+                  <div class="field-group">
+                    <label for="editEmail">Email</label>
+                    <input id="editEmail" name="email" type="email" required />
+                    <small class="field-error"></small>
+                  </div>
+                  <div class="field-group">
+                    <label for="editDepartment">Department</label>
+                    <select id="editDepartment" name="department" required></select>
+                    <small class="field-error"></small>
+                  </div>
+                  <div class="field-group">
+                    <label for="editGpa">GPA</label>
+                    <input id="editGpa" name="gpa" type="number" min="0" max="4" step="0.01" required />
+                    <small class="field-error"></small>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button id="cancelEditButton" type="button" class="secondary-button">Cancel</button>
+                  <button type="submit" class="primary-button">Save Changes</button>
+                </div>
+              </form>
+            </article>
+          </div>
+        </section>
+
+        <section id="statisticsPage" class="page">
+          <div class="stats-grid">
+            <article class="panel chart-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Distribution</p>
+                  <h3>Students by Department</h3>
+                </div>
+              </div>
+              <canvas id="departmentChart" aria-label="Students by department chart"></canvas>
+            </article>
+            <article class="panel chart-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Performance</p>
+                  <h3>GPA Bands</h3>
+                </div>
+              </div>
+              <canvas id="gpaChart" aria-label="GPA statistics chart"></canvas>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
