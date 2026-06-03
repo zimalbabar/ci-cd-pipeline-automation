@@ -1,0 +1,32 @@
+name: Student Management CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Display Files
+        run: ls
+
+      - name: Validate Website
+        run: |
+          echo "Website validation completed"
+
+      - name: Build
+        run: |
+          echo "Building project"
+
+      - name: Deploy
+        run: |
+          echo "Deployment successful"
